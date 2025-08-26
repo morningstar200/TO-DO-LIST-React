@@ -1,0 +1,1223 @@
+import React, { useState } from "react";
+import Button from "./bouton";
+
+function Interaction(){
+    const [texte, settexte]=useState('');
+    const [couleur, setcolor]=useState('black');
+    function change(event){
+        return settexte(event.target.value);
+    }
+    function changecouleur(event){
+        return setcolor(couleur=== 'black' ? 'blue': 'black');
+    }
+    function affiche(){
+        alert("tu viens de me cliquer")
+    }
+    
+    return<>
+        <div>
+            <button onClick={affiche}>clique moi !!</button>
+            <br/>
+            <br/>
+            <input type="text" onChange={change} placeholder="ecrit ici" />
+            <p>tu as ecrit : {texte}</p>
+            <p onClick={changecouleur} style={{color:couleur}}>Clique pour changer la couleur</p>
+        </div>
+    </>
+}
+export default Interaction;
+
+
+import './App.css'
+import React, { useState } from 'react'
+
+function App() {
+  const [visible,setvisible]=useState(true);
+  function toggle(){
+      setvisible(!visible)
+  }
+  return (
+    <>
+      <button onClick={toggle}>visible / invisible</button>
+      {visible && <p>ce texte peut disparaitre</p>}
+      
+    </>
+  )
+}
+
+export default App
+
+
+import './App.css'
+import React, { useState } from 'react'
+
+function App() {
+  const [prenom,setprenom]=useState(["Ali","Sarah"]);
+  function toggle(){
+    //toujour faire la copie du tableau avec "..." pour ne pas modifier le state directement
+      setprenom([...prenom,"nouveau"])
+  }
+  return (
+    <>
+      <div>
+        <ul>
+          {prenom.map((p,i)=><li key={i}>{p}</li>)}
+        </ul>
+        <button onClick={toggle}>ajouter prenom</button>
+      </div>
+    </>
+  )
+}
+
+export default App
+
+
+import React from "react";
+import { useState } from "react";
+function Panier(){
+    let tab=["lait","sucre","sel"]
+    const [produit,setproduit]=useState(tab);
+    function ajouter(){
+        return setproduit([...produit,"oeuf"])
+
+    }
+    function vider(){
+        return setproduit([])
+    }
+return <>
+        <div>
+            <ul>
+                
+                
+            </ul>
+        </div>
+        <button onClick={ajouter}  >
+            cliquer pour ajouter produit
+        </button>
+        <p>le nombre : {produit.length}</p>
+        <br/>
+        <br/>
+        <button onClick={vider}>
+            cliquer vider panier
+        </button>
+    </>   
+}
+
+export default Panier;
+
+
+ //syntaxe useeffect
+  //il prend deux parametre qui sont : une fonction et une dependance
+  useEffect(()=>{
+    //code a executer a chque efffet
+  },[dependance])
+
+  // trois cas courant de useEffect
+ //a useEffect(()=>{...}) code s'execute a chaque rendu du composant
+ //a useEffect(()=>{...},[]) code s'executeune seul fois apres le premier affichage
+ //a useEffect(()=>{...},[x]) code s'execute a chaque fois que x change
+
+
+ import './App.css'
+import React, { useState } from 'react'
+import Panier from '../composant/panier'
+import { useEffect } from 'react'
+function App() {
+  const [nom,setnom]=useState("react");
+
+
+    useEffect(()=>{document.title=nom;},[nom])
+
+  function changernom(event){
+    return setnom(event.target.value)
+  }
+  return (
+    <>
+      <input value={nom} onChange={changernom} />
+    </>
+  )
+}
+
+export default App
+
+
+//appel d api
+
+import './App.css'
+import React, { useState } from 'react'
+import Panier from '../composant/panier'
+import { useEffect } from 'react'
+function App() {
+  const [post,setpost]=useState([]);
+
+
+    useEffect(()=>{
+        fetch("https://jsonplaceholder.typicode.com/posts?_limit=5")
+        .then(res=>res.json)
+        .then(data=>setpost(data));
+    },[])
+
+  
+  return (
+    <>
+      <div>
+        <h3>Article</h3>
+        <ul>
+          {post.map(p=><li key={p.id}>{p.title}</li>)}
+        </ul>
+      </div>
+    </>
+  )
+}
+
+export default App
+
+
+//utilisation du useeffect et nettoyage 
+
+import './App.css'
+import React, { useState } from 'react'
+import Panier from '../composant/panier'
+import { useEffect } from 'react'
+function App() {
+  
+
+const [seconde,setseconde]=useState(0);
+
+    useEffect(()=>{
+
+      const timer =setInterval(()=>{
+        setseconde(prev=>prev +1)
+      },1000);
+      //
+      return ()=>{
+        clearInterval(timer);
+      };
+    },[])
+
+  
+  return (
+    <>
+      <p>temps ecoulé : {seconde} seconde</p>
+    </>
+  )
+}
+
+export default App
+
+
+//utilisation du useeffect pour afficher un message apres 2 seconde
+
+import './App.css'
+import React, { useState } from 'react'
+import Panier from '../composant/panier'
+import { useEffect } from 'react'
+function App() {
+  
+
+const [seconde,setseconde]=useState(0);
+
+    useEffect(()=>{
+      const timer =setInterval(()=>{
+        setseconde(prev=>prev +1)
+      },1000);
+
+      return ()=>{
+        clearInterval(timer);
+      };
+    },[])
+
+  
+  return (
+    <>
+      {seconde>=2?<p>chargement...</p>:<p>donne bien recu</p>}
+    </>
+  )
+}
+
+export default App
+
+
+
+import './App.css'
+import React, { useState } from 'react'
+import Panier from '../composant/panier'
+import { useEffect } from 'react'
+function App() {
+  
+
+const [email,setemail]=useState('');
+
+function change(event){
+  event.preventDefault();
+  alert(`adressse ${email} valide`);
+}
+    
+
+  
+  return (
+    <>
+    <form onSubmit={change}>
+      <input type="email"
+      onChange={(e)=>setemail(e.target.value)}
+      placeholder='entre ton email'
+      />
+      <button type='submit'>Envoyer</button>
+    </form>
+    </>
+  )
+}
+
+export default App
+
+
+//gestion des checkbox
+
+import './App.css'
+import React, { useState } from 'react'
+import Panier from '../composant/panier'
+import { useEffect } from 'react'
+function App() {
+  
+
+const [accepte,setaccepte]=useState(false);
+
+function change(event){
+  return setaccepte(event.target.checked)
+}
+  return (
+    <>
+    <div>
+      <label>
+        <input type="checkbox" checked={accepte} onChange={change} />
+        jaccepte les terme du contratB
+      </label>
+    </div>
+    </>
+  )
+}
+
+export default App
+
+
+//gestion du select option 
+
+import './App.css'
+import React, { useState } from 'react'
+import Panier from '../composant/panier'
+import { useEffect } from 'react'
+function App() {
+  
+
+const [pays,setpays]=useState("CM");
+
+function change(event){
+  return setpays(event.target.value)
+}
+  return (
+    <>
+      <select value={pays} onChange={change}>
+        <option value="CM">cameroun</option>
+        <option value="CI">cote d'Ivoir</option>
+        <option value="FR">france</option>
+      </select>
+    </>
+  )
+}
+
+export default App
+
+
+//gestion dun fromulaire 
+
+import React from "react";
+import { useState } from "react";
+
+function Inscription(){
+    
+    const [envoye,setenvoyer]=useState(false)
+    const [form,setform]=useState({nom:"",email:"",mpd:""});
+
+    function change(e) {
+        return setform({...form,[e.target.name]:e.target.value})
+    }
+    function handlesubmit(event){
+        event.preventDefault(); //empeche le rechagrement automatique
+        setenvoyer(true);
+    }
+    
+
+    return (
+        <>
+        {envoye ? <p>bienvenu {form.nom}</p>: <form onSubmit={handlesubmit}>
+            <label>nom :</label><input type="text" name="nom" onChange={change} /><br />
+            <label>email :</label><input type="email" name="email" onChange={change} /><br />
+            <label>mot de passe :</label><input type="password" name="mpd" onChange={change} /><br />
+            <button type="submit">Envoyer</button>
+        </form>}
+        
+        </>
+    )
+}
+
+export default Inscription;
+
+
+//utilisation des props dans des composant unique
+
+import './App.css'
+import React, { useState } from 'react'
+import Panier from '../composant/panier'
+import { useEffect } from 'react'
+import Inscription from '../composant/Inscription'
+function App() {
+  
+  function Carte ({titre,contenu}){
+    return(
+      <div style={{border:"1px solid gray",paddinf:"1rem",marginBottom:"1rem"}}>
+          <h1>{titre}</h1>
+          <p>{contenu}</p>
+      </div>
+    )
+  }
+  return (
+    <>
+    <div>
+      <Carte titre="React" contenu="une bibliotheque javascript"/>
+      <Carte titre="Vue" contenu="un framework progressif"/>
+    </div>
+    </>
+  )
+}
+
+export default App
+
+
+//utlisation des composant avec children pour avoire des composant flexible
+
+import './App.css'
+import React, { Children, useState } from 'react'
+
+function App() {
+  
+  function Boite ({titre,children}){
+    return(
+      <>
+      <div className='card' style={{border:"1px solid gray",paddinf:"1rem",marginBottom:"1rem"}}>
+      <h1>{titre}</h1>
+          {children}
+      </div>
+      </>
+    )
+  }
+  return (
+    <>
+    <div>
+      <Boite titre='yo les pro du javascript'>
+
+        <h3 >
+          Titre pour la boite
+        </h3>
+        <p>
+          contenue pour le titre de la boite
+        </p>
+      </Boite>
+    </div>
+    </>
+  )
+}
+
+export default App
+
+
+//tres rapide pour avoir des template de page propre et consistant
+
+import './App.css'
+import React, { Children, useState } from 'react'
+
+function App() {
+  
+  function Layout ({children}){
+    return (
+      <div>
+        <header>
+          <h3>Mon site</h3>
+        </header>
+
+        <main>{children}</main>
+        <footer className='text-center'>pied de page</footer>
+      </div>
+    )
+  }
+  return (
+    <>
+    <Layout>
+      <h2>Bienvenue</h2>
+      <p>Ceci est la page d'acceuil</p>
+    </Layout>
+    </>
+  )
+}
+
+export default App
+
+
+//utilisation des props avance
+import './App.css'
+import React, { Children, useState } from 'react'
+
+function App() {
+  
+  function Alert ({titre,type,children}){
+    return (
+      <div className='card' style={type=='erreur'?{border:"1px solid red",marginBottom:"1rem"}:{border:"1px solid green"}}>
+        <h1>{titre}</h1>
+        {children}
+      </div>
+    )
+  }
+  return (
+    <>
+    <Alert type="erreur" titre="Erreur">
+      <p>une erreur c'est produit</p>
+    </Alert>
+    <Alert type="success" titre="Bravos">
+      <p>Succes</p>
+    </Alert>
+    </>
+  )
+}
+
+export default App
+
+
+const PRODUIT =[
+{category:"fruits",price:"$1",stocked:true,nom:"Apple"},
+{category:"fruits",price:"$1",stocked:false,nom:"dargondruit"},
+{category:"fruits",price:"$2",stocked:true,nom:"passionfruit"},
+{category:"vegetales",price:"$2",stocked:false,nom:"spinach"},
+{category:"vegetales",price:"$4",stocked:true,nom:"pumpkin"},
+{category:"vegetales",price:"$1",stocked:false,nom:"peas"}
+]
+
+
+//syntaxe usecontexte
+  const UserContext=createContext()
+
+
+    //syntaxe usecontexte
+  const UserContext=createContext()
+  
+  //fourniture du contexte avec provider
+  <UserContext.Provider value={...}>
+    {/*composant qui aurons acces au contexte*/ }
+  </UserContext.Provider>
+    //etape 3 utilisation de la valeur du contexte avec usecontext
+    const user=useContext(UserContext)
+
+
+    //gestion d'un contexte qui permet de changer de theme
+
+    import { createContext } from "react";
+
+export const ThemeContext=createContext();
+
+
+import { ThemeContext } from "./themecontexte";
+import { useContext } from "react";
+function Contenu (){
+    const {theme}=useContext(ThemeContext)
+
+    const style={
+        backgroundColor:theme==="clair"?"#fff":"#222",
+        color:theme==="clair"?"#000":"#fff",
+        padding:"2rem",
+
+    };
+    return (<div style={style}>
+        voici le contenu afiiche en theme {theme}
+
+    </div>)
+}
+
+export default Contenu;
+
+import './App.css'
+import React, { Children, createContext, useContext, useState } from 'react'
+import { UserContext } from '../composant/user'
+import Profile from '../composant/profile'
+import Contenu from '../composant/contenu'
+import { ThemeContext } from '../composant/themecontexte'
+function App() {
+
+
+const [theme,settheme]=useState("claire");
+  return (
+    <>
+      <ThemeContext.Provider value={{theme,settheme}}>
+      <Contenu/>
+      <button onClick={()=>settheme(theme==="clair"? "sombre" : "clair")}>changer de theme</button>
+      </ThemeContext.Provider>
+    </>
+  )
+}
+
+export default App
+
+
+
+// utilisation des api 
+
+import React, { useEffect } from "react";
+
+function Listeutilisateur() {
+    const [user,setuser]=useState([]); // pour stocker les donne
+    const [chargement,setchargement]=useState(true); //pour le chargement
+
+    useEffect(() => {
+        fetch("https://jsonplaceholder.typicode.com/users")  //fait une demande au serveur pour les donnees
+        .then((res) => res.json()) //la promesse est recu maintenant ont veux convertir en objet utilisable json
+        .then((data)=>{
+            
+            //les donne sont deja converti et pret a etre utilise
+            setuser(data); //utilisation des donne en les passant a notre tableau
+            setchargement(false); //on arrete le chargement une fois les donne recu
+        })
+        .catch((erreur)=>{
+            console.log("une erreur est survenu :",erreur);
+            setchargement(false)//arret du chargement meme si les donne ne sont pas recu
+
+        })
+    },[])
+
+    if (chargement) {
+        return <p>chargement en cour...</p>;
+    }
+return(
+    <>
+        <div>
+            <h2>utilisateurs : </h2>
+            {utilisateur.map((user)=>(
+                <div key={key.id}>
+                    <p>{user.name}</p>
+                    <p>{user.email}</p>
+                    <p>{user.adresse.city}</p>
+                </div>
+            ))}
+        </div>
+    </>
+)
+
+}
+
+export default Listeutilisateur; 
+
+
+//manipulation des tableau de donne mais qui retounera une erreur a cause du manque de key
+
+const people = [
+
+'Creola Katherine Johnson : mathématicienne',
+
+'Mario José Molina-Pasquel Henríquez : chimiste',
+
+'Mohammad Abdus Salam : physicien',
+
+'Percy Lavon Julian : chimiste',
+
+'Subrahmanyan Chandrasekhar : astrophysicien',
+
+];
+
+
+export default function List() {
+
+const listItems = people.map(person =><li>{person}</li>); //const variable = nom_tableau.map(variable=><li>{personne}</li>)
+
+return <ul>{listItems}</ul>;
+
+}
+
+// ceci permet de regler le probleme et mieu structurer les donnees
+
+const people = [{
+
+id: 0,
+
+name: 'Creola Katherine Johnson',
+
+profession: 'mathématicienne',
+
+}, {
+
+id: 1,
+
+name: 'Mario José Molina-Pasquel Henríquez',
+
+profession: 'chimiste',
+
+}, {
+
+id: 2,
+
+name: 'Mohammad Abdus Salam',
+
+profession: 'physicien',
+
+}, {
+
+id: 3,
+
+name: 'Percy Lavon Julian',
+
+profession: 'chimiste',
+
+}, {
+
+id: 4,
+
+name: 'Subrahmanyan Chandrasekhar',
+
+profession: 'astrophysicien',
+
+}];
+
+
+//utilisation de la fonction filter pour filtrer les donne et nafficher que les éléments dont la profession est 'chimiste'
+
+const chemists = people.filter( person => person.profession === 'chimiste' ); 
+
+//A présent transformez chemists avec map() :
+
+const listItems = chemists.map(person =>
+
+<li>
+  <img src={getImageUrl(person)} alt={person.name} />
+<p><b>{person.name}:</b>{' ' + person.profession + ' '} célèbre pour {person.accomplishment}</p>
+</li>
+
+);
+
+// utilisation de filter pour filtrer des donne et map pour les afficher
+
+import React from "react";
+
+function Liste() {
+    const people = [
+        {
+            id: 0,
+
+            name: "Creola Katherine Johnson",
+
+            profession: "mathématicienne",
+        },
+        {
+            id: 1,
+
+            name: "Mario José Molina-Pasquel Henríquez",
+
+            profession: "chimiste",
+        },
+        {
+            id: 2,
+
+            name: "Mohammad Abdus Salam",
+
+            profession: "physicien",
+        },
+        {
+            id: 3,
+
+            name: "Percy Lavon Julian",
+
+            profession: "chimiste",
+            
+        },
+        {
+            id: 4,
+
+            name: "Subrahmanyan Chandrasekhar",
+
+            profession: "astrophysicien",
+            
+        },
+    ];
+    const chemists = people.filter((person) => person.profession === "chimiste");
+
+    const listItems = chemists.map((person) => (
+        <li key={person.id}>//chaque enfant d’une liste devrait avoir une prop “key” unique 
+            
+            <p>
+                <b>{person.name}:</b>
+                {" " + person.profession + " "}
+            </p>
+        </li>
+    ));
+
+    return <ul>{listItems}</ul>;
+}
+
+export default Liste;
+
+//Les fonctions fléchées renvoient implicitement l’expression qui suit immédiatement =>
+
+const listItems = chemists.map(person =>
+
+<li>...</li> // return implicite !
+
+);
+
+//En revanche, vous devez écrire un return explicite si votre => est suivie par une accolade 
+const listItems = chemists.map(person => { // Curly brace
+
+return <li>...</li>;
+
+});
+
+//useMemo sert à mémoriser le résultat d’un calcul, pour éviter de le refaire à chaque rendu.
+
+const valeurMemo = useMemo(() => {
+  // ici, on fait un calcul long
+  return résultat;
+}, [dépendances]); //Ne recalcule ça que si dépendances change.
+
+import { useState, useMemo } from "react";
+
+function TriListe() {
+  const [filtre, setFiltre] = useState("");
+  const [users] = useState([
+    "Ali",
+    "Mohamed",
+    "Jean",
+    "Zahra",
+    "Awa",
+    "Benoît",
+    "Xavier",
+  ]);
+  // useMemo : trie la liste UNE FOIS sauf si `users` change
+  const listeTriee = useMemo(() => {
+    console.log("🔁 Tri recalculé !");
+    return users.sort(); // trie une seule fois
+  }, [users]);
+
+  // Filtre en fonction du champ texte
+  const listeFiltree = listeTriee.filter((nom) =>
+   nom.toLowerCase().includes(filtre.toLowerCase())
+  );
+return (
+    <div>
+      <h2>Utilisateurs</h2>
+      <input
+        type="text"
+        placeholder="Filtrer..."
+        value={filtre}
+        onChange={(e) => setFiltre(e.target.value)}
+      />
+      <ul>
+        {listeFiltree.map((nom, i) => (
+          <li key={i}>{nom}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+
+function calculTresLourd(nombre) {
+  console.log("💥 Calcul lourd...");
+  let total = 0;
+  for (let i = 0; i < 500000000; i++) {
+    total += i * nombre;
+  }
+  return total;
+}
+
+const resultat = useMemo(() => calculTresLourd(nombre), [nombre]); //Ce calcul ne sera refait que si nombre change, sinon React garde l'ancien.
+
+//useMemo	Mémoriser le résultat d’un calcul
+//useCallback	Mémoriser une fonction
+//useEffect	Lancer une action après un rendu
+//useState	Gérer des valeurs dynamiques
+
+
+//Créer des Hooks personnalisés en React
+
+//c’est une fonction réutilisable qui contient de la logique utilisant des hooks React (useState, useEffect, etc.).
+//tableau
+function useIncrementation(initialvalue=0){
+      const [state,setstate]=useState(initialvalue)
+
+      return[
+        state,
+        ()=>setstate( v => v+1),
+        ()=>setstate( v => v-1)
+      ]
+  }
+
+  //utilisation
+
+  const [count,increment,decrement]=useIncrementation(0)
+  return (
+    <>
+      <div>
+        <p>compteur {count}</p>
+        <button onClick={increment}>incremente</button>
+        <button onClick={decrement}>decremente</button>
+      </div>
+    </>
+  )
+
+  //objet
+
+  import './App.css'
+import React, { Children, createContext, useContext, useEffect, useState } from 'react'
+function App() {
+    
+  function useIncrementation(initialvalue=0){
+      const [state,setstate]=useState(initialvalue)
+
+      return{
+        count :state,
+        increment:()=>setstate( v => v+1),
+        decrement:()=>setstate( v => v-1)
+  }
+  }
+  const {count,increment,decrement}=useIncrementation(0)
+  return (
+    <>
+      <div>
+        <p>compteur {count}</p>
+        <button onClick={increment}>increment</button>
+        <button onClick={decrement}>increment</button>
+      </div>
+    </>
+  )
+}
+
+export default App
+
+
+to do list 
+import Button from '../composant/bouton'
+import Input from '../composant/input'
+import Table from '../composant/table'
+import './App.css'
+import React, { Children, createContext, useContext, useEffect, useState } from 'react'
+
+function App() {
+
+  const [tache, settache] = useState('')
+  const [table, settable] = useState(() => {
+    const sauvegarde = localStorage.getItem("table")
+    return sauvegarde ? JSON.parse(sauvegarde) : []
+  })
+
+  useEffect(() => {
+    const sauvegarde = localStorage.getItem("table")
+    if (sauvegarde) {
+      settable(JSON.parse(sauvegarde))
+    }
+  }, [])
+
+  function change(e) {
+    settache(e.target.value)
+  }
+
+  useEffect(() => {
+    localStorage.setItem("table", JSON.stringify(table))
+  }, [table])
+
+  function ajouttache() {
+    settable([...table, { texte: tache, termine: false }])
+    
+    settache(''); // vider l'input après ajout
+
+  }
+  function checker(i) {
+    const copie = [...table]                // copier le tableau
+    copie[i].termine = !copie[i].termine    // inverser l'état de la tâche
+    settable(copie)                         // mettre à jour l'état
+
+  }
+
+  function supprimer(i) {
+    const copie = [...table]
+    copie.splice(i, 1);
+    settable(copie)
+  }
+
+
+
+  const lignes = table.map((e, i) => (
+    <tr key={i}>
+      <td><input type="checkbox" onChange={() => checker(i)} checked={e.termine} /></td>
+      <td style={{ textDecoration: e.termine ? 'line-through' : 'none' }}>{e.texte}</td>
+      <td><button onClick={() => supprimer(i)}>supprimer</button></td>
+
+    </tr>
+  ));
+  function encour(){
+
+  }
+  function termine(){}
+  function toute(){}
+
+  return (
+    <>
+      <div className='flex'>
+        <input placeholder="ajouter une tache ici" value={tache} onChange={change} />
+
+        <Button nom='ajouter' onClick={ajouttache} />
+      </div>
+      <div>
+        <Button nom='encour' onClick={encour} />
+        <Button nom='termine' onClick={termine} />
+        <Button nom='toute' onClick={toute} />
+
+          
+      </div>
+      <Table contenu={lignes} />
+    </>
+  )
+}
+
+export default App
+
+
+
+
+
+
+import { Checkbox } from "../component/forms/checkbox";
+import { Input } from "../component/forms/input";
+import React, { useState } from "react";
+import { ProduitCategoryRow } from "../component/produits/produitcateroryrow";
+import { ProductRow } from "../component/produits/produitrow";
+
+
+// Définition de la fonction principale du composant App
+function App() {
+  function SearchBar({showStockOnly, onstockonlychange, search, onsearchchange}){
+    return <div className="mb-3">
+        <Input placeholder="Recherche.." value={search} onChange={onsearchchange} />
+        <Checkbox id="stocked" label="N'afficher que les produit en stocks" checked={showStockOnly} onChange={onstockonlychange}/>
+    </div>
+  }
+  function ProductTable({products}){
+    const row = []
+    let lastCategory = null
+
+    for (let product of products) {
+      
+      if (product.category !== lastCategory) {
+        row.push(<ProduitCategoryRow key={product.category} name={product.category}/>)
+      }
+      lastCategory= product.category
+      row.push(<ProductRow product={product} key={product.name}/>)
+      
+    }
+    return <table className="table">
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Prix</th>
+        </tr>
+      </thead>
+      <tbody>
+        {row}
+      </tbody>
+
+    </table>
+  }
+  const PRODUCTS = [
+    { category: "Fruits", price: "$1", stocked: true, name: "Apple" },
+    { category: "Fruits", price: "$1", stocked: true, name: "Dragonfruit" },
+    { category: "Fruits", price: "$2", stocked: false, name: "Passionfruit" },
+    { category: "Vegetables", price: "$2", stocked: true, name: "Spinach" },
+    { category: "Vegetables", price: "$4", stocked: false, name: "Pumpkin" },
+    { category: "Vegetables", price: "$1", stocked: true, name: "Peas" },
+  ]; 
+
+  const [showStockOnly,setShowstockOnly] = useState(false)
+  const [search,setShearch]=useState('')
+
+  const visibleproduct = PRODUCTS.filter(product=>{
+
+    if (showStockOnly && !product.stocked) {
+      return false
+    }
+    if (search && !product.name.includes(search)) {
+      return false
+    }
+    return true
+
+  })
+
+  
+    return(
+      <>
+      <div className="my-6 ml-3">
+        <SearchBar 
+        search={search}
+        onsearchchange={setShearch}
+        showStockOnly={showStockOnly} 
+        onstockonlychange={setShowstockOnly}
+        
+        />
+        <ProductTable products={visibleproduct}/>
+
+      </div>
+      
+      </>
+    )
+  }
+      
+
+// Exportation du composant pour l'utiliser dans d'autres fichiers
+// (Bloc 8)
+export default App;
+
+
+import React, { useState,useEffect } from "react";
+
+
+function Galerie() {
+
+  
+  
+  return (
+    <>
+      <div className="flex flex-col items-center w-full mb-20 px-4">
+        <div className="text-center">
+          <h2 className="mt-25 mb-10 text-4xl max-md:text-3xl max-sm:text-2xl titre tracking-tight">
+            Ma Galerie
+          </h2>
+          <div className="w-24 mb-25 h-1 bg-gradient-to-r from-gray-400 to-gray-950 mx-auto"></div>
+        </div>
+        
+        {/* Desktop Layout (lg et plus) */}
+        <div className="w-2/3 max-lg:w-4/5 max-md:w-full hidden lg:block">
+          <div className="grid grid-cols-6 grid-rows-6 gap-5 h-[600px]">
+            <div className="row-span-4 col-span-2 transition-transform duration-700 ease-in-out" style={{transform:`translateX(-seconde*100)`}}>
+              <img 
+                src="/images/6.jpg" 
+                alt="Photo 1" 
+                className="w-full h-full object-cover shadow-lg hover:shadow-xl transition-shadow duration-300 rounded-lg" 
+              />
+            </div>
+            <div className="row-span-2 col-span-4">
+              <img 
+                src="/images/3.jpg" 
+                alt="Photo 3" 
+                className="w-full h-full object-cover shadow-lg hover:shadow-xl transition-shadow duration-300 rounded-lg"
+              />
+            </div>
+            <div className="row-span-2 col-span-2">
+              <img 
+                src="/images/4.jpg" 
+                alt="Photo 4" 
+                className="w-full h-full object-cover shadow-lg hover:shadow-xl transition-shadow duration-300 rounded-lg"
+              />
+            </div>
+            <div className="row-span-4 col-span-2">
+              <img 
+                src="/images/2.jpg" 
+                alt="Photo 2" 
+                className="w-full h-full object-cover shadow-lg hover:shadow-xl transition-shadow duration-300 rounded-lg"
+              />
+            </div>
+            <div className="row-span-2 col-span-4">
+              <img 
+                src="/images/5.jpg" 
+                alt="Photo 5" 
+                className="w-full h-full object-cover shadow-lg hover:shadow-xl transition-shadow duration-300 rounded-lg"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Tablet Layout (md) */}
+        <div className="w-full px-4 hidden md:block lg:hidden">
+          <div className="grid grid-cols-4 gap-4">
+            <div className="col-span-2 row-span-2">
+              <img 
+                src="/images/6.jpg" 
+                alt="Photo 1" 
+                className="w-full h-64 object-cover shadow-lg hover:shadow-xl transition-shadow duration-300 rounded-lg" 
+              />
+            </div>
+            <div className="col-span-2">
+              <img 
+                src="/images/3.jpg" 
+                alt="Photo 3" 
+                className="w-full h-32 object-cover shadow-lg hover:shadow-xl transition-shadow duration-300 rounded-lg"
+              />
+            </div>
+            <div className="col-span-2">
+              <img 
+                src="/images/4.jpg" 
+                alt="Photo 4" 
+                className="w-full h-32 object-cover shadow-lg hover:shadow-xl transition-shadow duration-300 rounded-lg"
+              />
+            </div>
+            <div className="col-span-2">
+              <img 
+                src="/images/2.jpg" 
+                alt="Photo 2" 
+                className="w-full h-48 object-cover shadow-lg hover:shadow-xl transition-shadow duration-300 rounded-lg"
+              />
+            </div>
+            <div className="col-span-2">
+              <img 
+                src="/images/5.jpg" 
+                alt="Photo 5" 
+                className="w-full h-48 object-cover shadow-lg hover:shadow-xl transition-shadow duration-300 rounded-lg"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile Layout (sm et moins) */}
+        <div className="w-full px-4 block md:hidden">
+          <div className="grid grid-cols-1 gap-4">
+            <div>
+              <img 
+                src="/images/6.jpg" 
+                alt="Photo 1" 
+                className="w-full h-64 object-cover shadow-lg hover:shadow-xl transition-shadow duration-300 rounded-lg" 
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <img 
+                src="/images/3.jpg" 
+                alt="Photo 3" 
+                className="w-full h-32 object-cover shadow-lg hover:shadow-xl transition-shadow duration-300 rounded-lg"
+              />
+              <img 
+                src="/images/4.jpg" 
+                alt="Photo 4" 
+                className="w-full h-32 object-cover shadow-lg hover:shadow-xl transition-shadow duration-300 rounded-lg"
+              />
+            </div>
+            <div>
+              <img 
+                src="/images/2.jpg" 
+                alt="Photo 2" 
+                className="w-full h-48 object-cover shadow-lg hover:shadow-xl transition-shadow duration-300 rounded-lg"
+              />
+            </div>
+            <div>
+              <img 
+                src="/images/5.jpg" 
+                alt="Photo 5" 
+                className="w-full h-40 object-cover shadow-lg hover:shadow-xl transition-shadow duration-300 rounded-lg"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export default Galerie;
